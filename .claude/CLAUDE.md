@@ -17,8 +17,8 @@ network calls. Released by tag with npm trusted publishing. Global rules in
 
 ## Tests and fixtures
 
-- Fixtures live in `test/fixtures/<name>-app/`; `sample-app` (Express + OpenAPI) backs
-  `golden-apigate.mjs` and `determinism.mjs`.
+- Fixtures live in `test/fixtures/<name>/` (a new parser's fixture is `<name>-app/`);
+  `sample-app` (Express + OpenAPI) backs `golden-apigate.mjs` and `determinism.mjs`.
 - `test/golden-apigate.mjs` has counts, postures, drift buckets and headline (`84`)
   inline. Golden numbers move only on purpose, and the PR description says why.
 - Output is deterministic: the report timestamp is the only clock value, overridden by
@@ -36,8 +36,8 @@ network calls. Released by tag with npm trusted publishing. Global rules in
 - Few flags, each with a one-line scenario, grouped under Output, Investigation,
   Policy or Debug in `--help`; no overlap with `.apigate.config.json`. Unknown flag
   values throw.
-- Env vars follow `APIGATE_*`. The README quick-start (first code block) stays three
-  lines.
+- Env vars follow `APIGATE_*`. The README quick-start (the first `bash` block,
+  `npx @stelnyx/apigate .`) stays at most three lines.
 - Runtime dependencies are `acorn`, `acorn-walk`, `yaml` and `@stelnyx/report-theme`;
   adding one needs a justification in the PR (`SECURITY.md`).
 - Every PR: README updated when flags, config fields or output shape change; a bullet
