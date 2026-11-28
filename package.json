@@ -59,7 +59,8 @@
     "test:determinism": "node test/determinism.mjs",
     "test:contract": "node test/report-theme-contract.mjs",
     "lint": "eslint .",
-    "scan": "node apigate.js ."
+    "scan": "node apigate.js .",
+    "check": "npm run lint && npm test && npm pack --dry-run"
   },
   "dependencies": {
     "@stelnyx/report-theme": "^0.1.4",

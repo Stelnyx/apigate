@@ -16,6 +16,7 @@ test/fixtures/**/apigate-report.json
 test/fixtures/**/*.html
 
 # Local agent state
-/.claude/
+/.claude/*
+!/.claude/CLAUDE.md
 /.a5c/logs/
 /.a5c/cache/
