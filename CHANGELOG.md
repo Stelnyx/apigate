@@ -6,6 +6,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) + [Semantic Ver
 
 ## [Unreleased]
 
+### Added
+- **Local Claude Code rules in `.claude/CLAUDE.md`** (commands, tests and fixtures, repo rules, release), a one-line `AGENTS.md` that imports it for other tools, and an `npm run check` script that runs `lint`, `test` and `npm pack --dry-run` in order. `.gitignore` keeps ignoring the rest of `.claude/`.
+
 ## [0.4.2] - 2026-11-20
 
 ### Fixed
