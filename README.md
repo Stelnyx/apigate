@@ -51,7 +51,7 @@ Module map, pipeline and gate logic: [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ## Headline Score
 
-Every run produces a **Headline Score (0–100)** alongside the binary PASS/FAIL gate (`NOTHING_ANALYSED` when there was nothing to analyse). The score is the arithmetic mean of five 0–100 rubrics (console output for `test/fixtures/sample-app`):
+Every run with code endpoints produces a **Headline Score (0–100)** alongside the binary PASS/FAIL gate (`NOTHING_ANALYSED` when there was nothing to analyse). The score is the arithmetic mean of five 0–100 rubrics (console output for `test/fixtures/sample-app`):
 
 ```
 Headline:  85 / 100   █████████████████░░░   STRONG  rubric v1
@@ -214,7 +214,7 @@ apigate . --format json
 apigate . --format html
 
 # Raise or lower scan safeguards for unusual trees
-apigate . --max-files 50000 --max-depth 40 --max-file-bytes 2097152
+apigate . --max-files 50000 --max-depth 40 --max-file-bytes 2097152 --scan-timeout-ms 60000
 
 # Scan a multi-project workspace intentionally
 apigate /path/to/workspace --allow-workspace --max-files 50000
@@ -303,7 +303,9 @@ Create `.apigate.config.json` in your scan target directory. All fields optional
     "openReadMethods":   false,
     "unknown":           false,
     "drift":             false,
-    "intentionalPublic": false
+    "intentionalPublic": false,
+    "newOpenWrite":      true,
+    "emptyInventory":    false
   },
   "publicDecorators": ["Public", "SkipAuth", "AllowAnonymous"],
   "requireSpec": false,
@@ -381,7 +383,7 @@ Limits: the scope is the whole scan, not a module or app, so a monorepo with sev
 
 ## Dogfood
 
-ApiGate has been scanned against four targets. The committed sample reports in `samples/` were produced with ApiGate 0.2.0 and 0.2.1 (the `version` field of each `apigate-report.json`). The first is a **vendored test fixture** (100/100). The rest are real public / production codebases — their numbers move with each scan because the codebases move.
+ApiGate has been scanned against four targets. The committed sample reports in `samples/` are versioned artifacts: `realworld-express` was produced with ApiGate 0.2.0, `immich-nest` and `ghost-express` with 0.2.1 (the `version` field of each `apigate-report.json`). The first is a **vendored test fixture** (100/100). The rest are real public / production codebases — their numbers move with each scan because the codebases and the parser move. Reproducing a scan today with the commands below produces a current-version report, not a copy of the committed artifact.
 
 | Target | Framework | Endpoints | Headline | Role |
 |---|---|---:|---:|---|
@@ -474,7 +476,7 @@ Each run writes:
 
 ```json
 {
-  "version": "0.4.1",
+  "version": "0.4.2",
   "rubricVersion": "v1",
   "riskVersion": "v1",
   "timestamp": "ISO 8601",
@@ -559,10 +561,10 @@ Each run writes:
 | 0.2.0 | `riskTier{}` + `riskVersion` | Rubric version of the risk ladder. |
 | 0.2.0 | `filter` | The filter expression in effect (view-only). |
 | 0.3.0 | `parserCapabilities.nest.methodDecoratorsBelowAnchor` | Now `true` — bidirectional decorator scan captures markers above AND below `@Get`/`@Post`. |
-| 0.3.0 | `parserCapabilities.nest.globalGuardDetection` | Documented as `NOT DETECTED` — NestJS `APP_GUARD` / `useGlobalGuards` providers are invisible. Use `auth.nest` overrides or `severityOverrides`. |
-| 0.3.0 | LIMITATIONS entry #7 | Global-guard blind spot disclosed in every printed report. |
-| 0.4.0 | `parserCapabilities.nest.globalGuardDetection` | Now `true`. New keys `globalGuardRules`, `globalPrefix`, `publicDecorators`; new unresolved reason `global-prefix-not-static-string`. The LIMITATIONS global-guard entry is rewritten. |
+| 0.3.0 | `parserCapabilities.nest.globalGuardDetection` | As of 0.3.0, documented as `NOT DETECTED` — NestJS `APP_GUARD` / `useGlobalGuards` providers are invisible. Superseded by 0.4.0. |
+| 0.3.0 | LIMITATIONS entry #7 | As of 0.3.0, the global-guard blind spot was disclosed in every printed report. Rewritten in 0.4.0. |
 | 0.3.4 | `parserCapabilities.express.routerVariableTracking` / `routeChains` / `routerLevelMiddleware` | Any-name routers, `route()` chains and path-less `X.use(mw)` markers (AST files only). |
+| 0.4.0 | `parserCapabilities.nest.globalGuardDetection` | Now `true`. New keys `globalGuardRules`, `globalPrefix`, `publicDecorators`; new unresolved reason `global-prefix-not-static-string`. The LIMITATIONS global-guard entry is rewritten. |
 
 ### Posture tiers
 

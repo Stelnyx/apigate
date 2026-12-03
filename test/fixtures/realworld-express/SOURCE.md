@@ -6,11 +6,11 @@ Vendored from:
 - License: MIT (per the upstream repository)
 
 Note: despite the repository name, the canonical gothinkster Node RealWorld
-backend is implemented in NestJS. This is the official reference
+backend is implemented in Express. This is the official reference
 implementation linked from https://realworld-docs.netlify.app/. The fixture
-exercises ApiGate's NestJS parser against a real-world surface (4 feature
-controllers, JWT auth guards, OpenAPI-less codebase). The Express + Fastify
-parsers are exercised by `test/fixtures/sample-app/` and
+exercises ApiGate's Express parser against a real-world surface (route
+modules, JWT auth middleware, OpenAPI-less codebase). The NestJS + Fastify
+parsers are exercised by `test/fixtures/nest-app/` and
 `test/fixtures/fastify-app/` respectively.
 
 Only `src/` and `package.json` were copied. Test specs, lockfiles, build

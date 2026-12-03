@@ -12,7 +12,7 @@
   "auth": {
     "express":  ["requireAuth", "authenticate", "passport.authenticate", "ensureAuthenticated", "isAuthenticated", "verifyToken", "requireRole", "requireScope", "jwt", "checkJwt"],
     "fastify":  ["onRequest", "preHandler", "fastify.authenticate", "verifyJWT", "requireAuth"],
-    "nest":     ["UseGuards", "Auth", "Authenticated", "RequireAuth", "Roles", "ApiBearerAuth", "ApiCookieAuth", "ApiSecurity", "JwtAuthGuard", "AuthGuard"]
+    "nest":     ["UseGuards", "Auth", "Authenticated", "RequireAuth", "Roles", "JwtAuthGuard", "AuthGuard"]
   },
   "_auth": "Identifier names that mean 'this endpoint is guarded' when present in the middleware/decorator chain. Add your project's custom auth helpers here. ApiGate cannot inspect what these identifiers DO at runtime — only their declared presence.",
 
@@ -22,9 +22,10 @@
     "unknown":           false,
     "drift":             false,
     "intentionalPublic": false,
-    "newOpenWrite":      true
+    "newOpenWrite":      true,
+    "emptyInventory":    false
   },
-  "_failOn": "Exit-code policy. openWriteMethods=true means an unauthenticated POST/PUT/PATCH/DELETE causes exit 1 (recommended). openReadMethods=true also fails on unauthenticated GET (strict). unknown=true fails when ApiGate cannot prove a discovered endpoint's posture. drift=true also fails on any spec-drift item. intentionalPublic=true makes the exit-1 gate ignore the public-auth heuristic — i.e. EVERY open endpoint fails (very strict; for compliance audits). newOpenWrite=true (default ON, only meaningful when --diff is provided) fails when the PR adds any new OPEN write endpoint.",
+  "_failOn": "Exit-code policy. openWriteMethods=true means an unauthenticated POST/PUT/PATCH/DELETE causes exit 1 (recommended). openReadMethods=true also fails on unauthenticated GET (strict). unknown=true fails when ApiGate cannot prove a discovered endpoint's posture. drift=true also fails on any spec-drift item. intentionalPublic=true makes the exit-1 gate ignore the public-auth heuristic — i.e. EVERY open endpoint fails (very strict; for compliance audits). newOpenWrite=true (default ON, only meaningful when --diff is provided) fails when the PR adds any new OPEN write endpoint. emptyInventory=true fails when no code or spec endpoints were found (opt-in; default false).",
 
   "publicAuthPatterns": null,
   "_publicAuthPatterns": "Override the built-in public-auth heuristic. null (default) uses DEFAULT_PUBLIC_AUTH_PATTERNS from lib/heuristics.mjs — common login/signup/refresh/health paths. Provide an array of { method, path } pairs to replace entirely, or an empty array [] to disable the heuristic. The exact-match list is deterministic: paths are normalized (`/users/:id` ↔ `/users/{id}` ↔ `/users/<id>`) before comparison.",

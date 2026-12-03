@@ -1,6 +1,6 @@
 # Sample: Ghost (Express)
 
-Public OSS Express reference scanned with ApiGate v0.3.0.
+Public OSS Express reference. The committed `apigate-report.json` was generated with ApiGate v0.2.1; the reproduction command below runs the current CLI and produces a newer-version report.
 
 ## Upstream
 
@@ -36,7 +36,7 @@ APIGATE_TIMESTAMP="2026-05-20T00:00:00.000Z" \
   --strip-paths
 ```
 
-## Headline (v0.3.0)
+## Headline (committed report, v0.2.1)
 
 - 303 endpoints
 - 199 GUARDED · 99 OPEN · 5 UNKNOWN · 2 intentional-public
@@ -56,9 +56,11 @@ This is the trust wedge in action: ApiGate doesn't pretend to recognize
 patterns it hasn't been told about. Drop a one-line `.apigate.config.json`
 extension, and the score becomes meaningful.
 
-## What changed v0.2.x → v0.3.0 on this target
+## What changed in the later v0.3.0 scan on this target
 
-- Ghost wasn't in the v0.2.x dogfood lineup. This is its first scan.
+The committed artifact stays at v0.2.1 so the report and its numbers agree.
+
+- Ghost wasn't in the v0.2.x dogfood lineup. This was its first scan.
 - Default `auth.express` list unchanged in v0.3 (Ghost's patterns are too
   project-specific to ship as defaults).
 - The v0.3 bidirectional NestJS scan does not apply here.

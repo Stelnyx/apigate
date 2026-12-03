@@ -282,8 +282,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) + [Semantic Ver
   `billing`, `delete`, `internal`, `password`, `secret`, `token`,
   `users`). HIGH at the top, MED in the middle, LOW at the bottom — the
   endpoint table is now sorted risk-DESC by default so the actionable
-  surface lands first. Risk version locked at `v1`; see
-  `parserCapabilities.riskTier` in the JSON report.
+  surface lands first. Risk version locked at `v1`; see the top-level
+  `riskTier` and `riskVersion` in the JSON report.
 - **`--filter <expr>` flag — view-only narrowing.** Keys: `risk`,
   `posture`, `framework`, `method`, `changed`. Multiple values per key
   are OR; multiple keys are AND. Filter affects only the HTML endpoint
@@ -310,9 +310,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) + [Semantic Ver
 - New test suites: `test/risk.mjs`, `test/diff.mjs`, `test/filter.mjs`,
   `test/explain.mjs`. Determinism + theme-contract tests gained
   assertions for risk, filter, refDiff, and the JS injection.
-- New `parserCapabilities.riskTier` block + `report.riskVersion`
-  top-level key — consumers can read the rubric version that produced
-  the tier.
+- New top-level `riskTier` block + `riskVersion` key — consumers can read
+  the rubric version that produced the tier.
 
 ### Changed
 - **HTML layout reorder.** Action material first, trust material last.
@@ -471,9 +470,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) + [Semantic Ver
   fixture. Closes the class of silent flakes caused by Map iteration,
   Set ordering, or hidden clocks.
 - **Golden snapshot test** (`test/golden-apigate.mjs`): hand-crafted
-  multi-framework fixture; expected endpoint count, posture distribution,
-  drift buckets, rubric values, and headline score are inline so any
-  drift surfaces as a literal diff in code review.
+  Express + OpenAPI fixture (`test/fixtures/sample-app`); expected endpoint
+  count, posture distribution, drift buckets, rubric values, and headline
+  score are inline so any drift surfaces as a literal diff in code review.
 - **report-theme contract test** (`test/report-theme-contract.mjs`):
   asserts every report is rendered through the shared theme shell
   (`class="shell"`, `<aside>`, `<main>`, exactly one `<!doctype>`) and

@@ -233,19 +233,19 @@ footer .meta{color:var(--faint)}
 
 <section id="score">
   <h2>Headline Score</h2>
-  <p class="h2-note">Every run scores the API surface 0–100 — the mean of five rubrics. Sample below.</p>
+  <p class="h2-note">Every run with code endpoints scores the API surface 0–100 — the mean of five rubrics. Sample below: <code>test/fixtures/sample-app</code> with the default configuration.</p>
   <div class="score">
     <div class="head">
-      <span class="n">86</span><span class="d">/ 100 &nbsp;·&nbsp; rubric v1</span>
+      <span class="n">85</span><span class="d">/ 100 &nbsp;·&nbsp; rubric v1</span>
       <span class="band">Strong</span>
     </div>
     <div class="bar-row"><span class="name">Inventory</span><span class="val">86</span><span class="track"><span class="fill" style="width:86%"></span></span></div>
-    <div class="bar-row"><span class="name">Auth Coverage</span><span class="val">67</span><span class="track"><span class="fill warn" style="width:67%"></span></span></div>
-    <div class="bar-row"><span class="name">Open Risk</span><span class="val">85</span><span class="track"><span class="fill" style="width:85%"></span></span></div>
+    <div class="bar-row"><span class="name">Auth Coverage</span><span class="val">60</span><span class="track"><span class="fill warn" style="width:60%"></span></span></div>
+    <div class="bar-row"><span class="name">Open Risk</span><span class="val">88</span><span class="track"><span class="fill" style="width:88%"></span></span></div>
     <div class="bar-row"><span class="name">Spec Drift</span><span class="val">90</span><span class="track"><span class="fill" style="width:90%"></span></span></div>
     <div class="bar-row"><span class="name">Determinism</span><span class="val">100</span><span class="track"><span class="fill" style="width:100%"></span></span></div>
   </div>
-  <p style="margin-top:16px">Bands: <strong>Strong ≥ 85</strong>, Good ≥ 70, Mixed ≥ 50, Weak &lt; 50. The binary gate (exit 1 on open-write methods) is independent of the score — the number is for trend tracking, the exit code blocks CI.</p>
+  <p style="margin-top:16px">Bands: <strong>Strong ≥ 85</strong>, Good ≥ 70, Mixed ≥ 50, Weak &lt; 50. When no code endpoints are found, ApiGate reports <code>n/a</code> with no band. The binary gate (exit 1 on open-write methods) is independent of the score — the number is for trend tracking, the exit code blocks CI.</p>
 </section>
 
 <section id="frameworks">
@@ -254,9 +254,9 @@ footer .meta{color:var(--faint)}
   <table class="tbl">
     <thead><tr><th>Framework</th><th>How it's parsed</th></tr></thead>
     <tbody>
-      <tr><td><strong>Express</strong></td><td>acorn AST for <code>.js/.mjs/.cjs</code>; regex fallback for <code>.ts/.tsx</code>. Resolves <code>app.use('/prefix', router)</code> mounts in the same file.</td></tr>
-      <tr><td><strong>Fastify</strong></td><td>acorn AST. Handles <code>fastify.&lt;method&gt;(...)</code> and <code>fastify.route({ method, url, preHandler })</code>.</td></tr>
-      <tr><td><strong>NestJS</strong></td><td>Decorator extraction. Pairs <code>@Controller</code> with method decorators; captures class- and method-level guards (<code>@UseGuards</code>, <code>@Auth</code>, <code>@Roles</code>).</td></tr>
+      <tr><td><strong>Express</strong></td><td>acorn AST for <code>.js/.mjs/.cjs</code>; regex fallback for <code>.ts/.tsx</code>. Resolves <code>app.use('/prefix', router)</code> mounts in the same file and across relative imports; unresolved dynamic mounts are reported as <code>UNRESOLVED</code>.</td></tr>
+      <tr><td><strong>Fastify</strong></td><td>acorn AST for <code>.js/.mjs/.cjs</code>; bounded regex extractor for <code>.ts/.mts/.cts</code>. Handles <code>fastify.&lt;method&gt;(...)</code> and <code>fastify.route({ method, url, preHandler })</code>; <code>register(plugin, { prefix })</code> prefixes are not applied.</td></tr>
+      <tr><td><strong>NestJS</strong></td><td>Decorator extraction. Pairs <code>@Controller</code> with method decorators; captures class- and method-level guards (<code>@UseGuards</code>, <code>@Auth</code>, <code>@Roles</code>), detected global guards (<code>APP_GUARD</code>, <code>useGlobalGuards</code>), literal <code>setGlobalPrefix()</code> and <code>publicDecorators</code>. Swagger doc decorators do not count as auth.</td></tr>
       <tr><td><strong>OpenAPI</strong></td><td>Parses <code>*.yaml/*.yml/*.json</code> with <code>swagger:</code> (2.0) or <code>openapi:</code> (3.x) root. Honors operation-level <code>security</code> + root inheritance.</td></tr>
     </tbody>
   </table>
@@ -282,7 +282,7 @@ footer .meta{color:var(--faint)}
 - name: Run ApiGate
   <span class="k">run:</span> npx @stelnyx/apigate .
   <span class="c"># exits 1 on open write endpoints — blocks the pipeline</span></pre>
-  <p style="margin-top:14px">Tighten the gate without editing config: <code>--fail-on open-write,unknown,drift,missing-spec</code>. PR-aware: <code>--diff main</code> flags routes <em>this branch</em> made unauthenticated. Unknown <code>--fail-on</code> tokens throw — a CI typo can never silently relax policy.</p>
+  <p style="margin-top:14px">Tighten the gate without editing config: <code>--fail-on open-write,unknown,drift,missing-spec</code> (also supports <code>open-read,intentional-public,new-open-write,empty</code>). PR-aware: <code>--diff main</code> flags routes <em>this branch</em> made unauthenticated. Unknown <code>--fail-on</code> tokens throw — a CI typo can never silently relax policy.</p>
 </section>
 
 <section id="faq" class="faq">
