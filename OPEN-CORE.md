@@ -68,4 +68,4 @@ The OSS CLI's exit code, JSON, HTML, and limitations disclosure are the immutabl
 
 ---
 
-*Last updated: 2026-05-19*
+*Last updated: 2026-12-02*
